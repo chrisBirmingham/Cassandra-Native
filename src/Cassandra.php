@@ -1441,7 +1441,7 @@ class Cassandra
      * @param int $size The size of the int type
      * @param int &$offset Offset to start from.
      *
-     * @return The numbers content
+     * @return int The numbers content
      */
     protected function popNumber(string $body, int $size, int &$offset): int
     {
