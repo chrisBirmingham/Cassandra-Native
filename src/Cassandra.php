@@ -184,7 +184,7 @@ class Cassandra
         $startBody = [
             'CQL_VERSION' => '3.0.0',
             'DRIVER_NAME' => 'PHP Cassandra Native Driver',
-            'DRIVER_VERSION' => '4.0.0',
+            'DRIVER_VERSION' => '4.0.1',
         ];
 
         if ($this->compressor instanceof CompressorInterface) {
