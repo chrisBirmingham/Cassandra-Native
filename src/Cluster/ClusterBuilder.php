@@ -5,6 +5,7 @@ namespace CassandraNative\Cluster;
 use CassandraNative\Auth\AuthProviderInterface;
 use CassandraNative\Cassandra;
 use CassandraNative\Compression\Lz4Compressor;
+use CassandraNative\Compression\Lz4RawCompressor;
 use CassandraNative\Connection\SocketFactory;
 use CassandraNative\Consistency;
 use CassandraNative\SSL\SSLOptions;
@@ -201,7 +202,9 @@ class ClusterBuilder
         if ($this->useCompression) {
             $extensions = get_loaded_extensions();
             if (in_array('lz4', $extensions)) {
-                $compressor = new Lz4Compressor();
+                $compressor = function_exists('lz4_compress_raw')
+                    ? new Lz4RawCompressor()
+                    : new Lz4Compressor();
             } else {
                 throw new \Exception('Compression enabled but the lz4 extension is not available');
             }

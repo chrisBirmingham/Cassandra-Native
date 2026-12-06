@@ -184,7 +184,7 @@ class Cassandra
         $startBody = [
             'CQL_VERSION' => '3.0.0',
             'DRIVER_NAME' => 'PHP Cassandra Native Driver',
-            'DRIVER_VERSION' => '4.0.0',
+            'DRIVER_VERSION' => '4.0.1',
         ];
 
         if ($this->compressor instanceof CompressorInterface) {
@@ -1441,7 +1441,7 @@ class Cassandra
      * @param int $size The size of the int type
      * @param int &$offset Offset to start from.
      *
-     * @return The numbers content
+     * @return int The numbers content
      */
     protected function popNumber(string $body, int $size, int &$offset): int
     {

@@ -36,14 +36,13 @@ class Lz4Compressor implements CompressorInterface
     {
         // Cassandra responds with the first four characters in big endian. Like with compression we have to get the
         // header and convert it into little endian for PHP LZ4 to process
-        $header = unpack('N', substr($data, 0, 4));
+        ['len' => $len, 'body' => $body] = unpack('N1len/a*body', $data);
 
         // Some responses from Cassandra are empty and PHP LZ4 doesn't like that
-        if ($header[1] === 0) {
+        if ($len === 0) {
             return '';
         }
 
-        $data = pack('V', $header[1]) . substr($data, 4);
-        return lz4_uncompress($data);
+        return lz4_uncompress(pack('V', $len) . $body);
     }
 }

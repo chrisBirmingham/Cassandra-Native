@@ -7,6 +7,9 @@ use CassandraNative\Exception\TimeoutException;
 
 class Socket
 {
+    /**
+     * @param resource $stream
+     */
     public function __construct(
         protected $stream,
         protected bool $persistent,
